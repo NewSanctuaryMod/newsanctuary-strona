@@ -9,6 +9,52 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../podstrona.css">
+<link rel="stylesheet" href="../wspolna.css">
+<style>
+/* PODGLĄD (2026-11-22) – nowa Wspólna gra wg projektu użytkownika */
+.tab-graczy {
+  width: 72%; margin: 2.2cqw auto 0; padding: 1.2cqw 1.8cqw;
+  box-sizing: border-box;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.035), transparent 60%),
+    linear-gradient(180deg, #17171a 0%, #0e0e10 100%);
+  border: 1px solid #3a352c; box-shadow: inset 0 0 1.5cqw #000, 0 0 0.6cqw rgba(0,0,0,0.8);
+  font-family: "Cinzel", Georgia, serif; font-size: clamp(11px, 1.12cqw, 14px); letter-spacing: 0.08em;
+}
+.tab-graczy table { border-collapse: collapse; margin: 0 auto; }
+.tab-graczy th { font-weight: 400; font-variant: small-caps; color: #d8d3c6; text-align: right; padding: 0.45em 0.9em 0.45em 0; white-space: nowrap; }
+.tab-graczy td { color: #d8d3c6; text-align: center; padding: 0.45em 0; white-space: nowrap; }
+.tab-graczy td.sep { color: #6f6a60; padding: 0 0.45em; }
+.tab-graczy td.w { cursor: pointer; min-width: 1.9em; }
+.tab-graczy td.w:hover { color: #fff; }
+.tab-graczy td.akt { color: #f0a63a; text-shadow: 0 0 0.5em rgba(240,140,30,0.5); }
+.tab-podp { text-align: center; color: #8d877a; font-size: 0.85em; margin: 0.5em 0 0; }
+
+.info { text-align: center; color: #e4ddcb; margin: 2.4cqw 0 1.2cqw; font-size: 1.05em; }
+.rzad { display: grid; justify-content: center; gap: 1.2cqw 1.6cqw; }
+.rzad.konto { grid-template-columns: 22cqw 22cqw; }
+.rzad.konto .przycisk { font-size: 1.45cqw; letter-spacing: 0.2em; }
+.rzad.tryby { grid-template-columns: 31cqw 31cqw; margin-top: 3cqw; }
+.rzad .przycisk { cursor: pointer; }
+.przycisk.wyb { color: #f3cf74; -webkit-text-stroke-color: #f3cf74; }
+.przycisk.wyb::before, .przycisk.wyb::after { opacity: 1; }
+.tryby .przycisk { font-size: 1.5cqw; letter-spacing: 0.16em; }
+/* telefon (2026-11-22): tabelka odwrócona (wiersze p1–p8), przyciski większe, tryby w jednej kolumnie */
+@media (max-width: 700px) {
+  .tab-graczy { width: 100%; padding: 10px 8px; font-size: 12px; letter-spacing: 0.03em; }
+  .tab-graczy table { width: 100%; }
+  .tab-graczy th { text-align: center; padding: 0 2px 6px; white-space: normal; line-height: 1.2; vertical-align: bottom; border-bottom: 1px solid #3a352c; }
+  .tab-graczy td { padding: 4px 0; }
+  .info { font-size: 14px; margin: 24px 0 12px; }
+  .rzad { gap: 10px; }
+  .rzad.konto { grid-template-columns: 1fr 1fr; }
+  .rzad.konto .przycisk { font-size: 12px; letter-spacing: 0.1em; }
+  .rzad.tryby { grid-template-columns: 80%; margin-top: 24px; }
+  .tryby .przycisk { font-size: 14px; letter-spacing: 0.12em; }
+  .tryby .przycisk:nth-child(3) { order: 1; } .tryby .przycisk:nth-child(5) { order: 2; } .tryby .przycisk:nth-child(2n) { order: 3; }  /* najpierw poziomy trudności, potem strefy */
+  .wroc { margin-top: 28px; }
+}
+</style>
 </head>
 <body>
 <div class="ramka">
@@ -20,12 +66,20 @@
   <main class="ramka-srodek">
     <h1>Multiplayer</h1>
     <img class="ozdoba-img" src="../assets/ozdoba.png" alt="">
-<p class="wstep">A place for players who want to play through New Sanctuary together.</p>
-<h2>How to play together</h2>
-<p>A multiplayer guide for the mod will be available here soon. Every player must have the same version of the mod installed.</p>
-<h2>Looking for a party?</h2>
-<p class="wstep">Arrange a game together on our Discord server, in the #wspólna-gra (multiplayer) channel.</p>
-<div class="wroc"><a class="przycisk" href="https://discord.gg/M2ymaD3Ta" target="_blank" rel="noopener">Discord</a></div>
+    <p class="wstep">A place for players who want to play New Sanctuary together.</p>
+
+    <div class="tab-graczy"><table id="tg"></table></div>
+
+    <p class="info" id="info">Log in to post a multiplayer game announcement.</p>
+    <div class="rzad konto">
+      <a class="przycisk" href="#" id="bKonto">Account</a>
+      <a class="przycisk" href="#" id="bLog">Log in</a>
+    </div>
+    <div id="panel" hidden></div>
+
+
+    <div class="dodaj-rzad" id="dodajRzad" hidden><a class="przycisk" href="#" id="bDodaj">Add announcement</a></div>
+    <div id="lista"></div>
     <div class="wroc"><a class="przycisk" href="index.html">Home</a></div>
   </main>
   <div class="ramka-dol">
@@ -33,5 +87,32 @@
     <p class="stopka">This project is not affiliated with Blizzard Entertainment. Diablo II: Resurrected is a trademark of Blizzard Entertainment.</p>
   </div>
 </div>
+<script>
+// wartości jak w panelu statystyk moda (panel_statystyk.cpp): /players 1..8
+const W = [
+  ["Players:", "Players", p => "p" + p],
+  ["Item chance %:", "Item %", p => Math.round(100 * (1 - Math.pow(0.625, 1 + (p - 1) / 2)))],
+  ["Monster life %:", "Life %", p => 100 + 50 * (p - 1)],
+  ["Monster damage %:", "Damage %", p => Math.floor((10000 + 625 * (p - 1) + 50) / 100)],
+  ["Experience %:", "Exp. %", p => 100 + 50 * (p - 1)],
+];
+let akt = 1;
+const tel = matchMedia("(max-width: 700px)");
+function rysuj() {
+  const P = [1,2,3,4,5,6,7,8], c = p => ' class="w' + (p === akt ? " akt" : "") + '" data-p="' + p + '"';
+  if (tel.matches) {  // telefon: kolumny = wiersze z komputera, krótkie nagłówki
+    document.getElementById("tg").innerHTML = "<tr>" + W.map(w => "<th>" + w[1] + "</th>").join("") + "</tr>" +
+      P.map(p => "<tr>" + W.map(w => "<td" + c(p) + ">" + w[2](p) + "</td>").join("") + "</tr>").join("");
+    return;
+  }
+  document.getElementById("tg").innerHTML = W.map(([n, , f]) =>
+    "<tr><th>" + n + "</th>" + [1,2,3,4,5,6,7,8].map(p =>
+      (p > 1 ? '<td class="sep">/</td>' : "") + '<td class="w' + (p === akt ? " akt" : "") + '" data-p="' + p + '">' + f(p) + "</td>").join("") + "</tr>").join("");
+}
+document.getElementById("tg").addEventListener("click", e => { const p = e.target.dataset.p; if (p) { akt = +p; rysuj(); } });
+tel.addEventListener("change", rysuj);
+rysuj();
+</script>
+<script type="module" src="../wspolna.js"></script>
 </body>
 </html>
