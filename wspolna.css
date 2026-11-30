@@ -1,0 +1,68 @@
+﻿/* Wspólna gra – panel konta i lista ogłoszeń (2026-11-30) */
+#panel, #lista {
+  width: 72%; margin: 2cqw auto 0; box-sizing: border-box;
+}
+#panel {
+  padding: 0.6em 1.8cqw 1.2em;
+  background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.035), transparent 60%), linear-gradient(180deg, #17171a 0%, #0e0e10 100%);
+  border: 1px solid #3a352c; box-shadow: inset 0 0 1.5cqw #000, 0 0 0.6cqw rgba(0,0,0,0.8);
+}
+#panel .formularz { margin-top: 0.6em; max-width: none; }
+#panel .wroc .przycisk { width: 24cqw; min-width: 220px; font-size: clamp(11px, 1.3cqw, 16px); letter-spacing: 0.12em; }
+#panel .wynik.ok { color: #9fd38a; }
+#panel .link { text-align: center; margin: 0; }
+#panel .link a { color: #c9b27a; font-size: 0.9em; }
+#panel .dwa { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+#panel .rzad.konto { margin-top: 0.5em; }
+#panel table.dane { border-collapse: collapse; margin: 0 auto; }
+#panel table.dane th { font-family: "Cinzel", Georgia, serif; font-weight: 400; color: #d9b96a; text-align: right; padding: 0.3em 1em 0.3em 0; }
+#panel table.dane td { color: #ece5d3; padding: 0.3em 0; }
+#panel .haslo { position: relative; display: flex; }
+#panel .haslo input { flex: 1; padding-right: 2.6em; }
+#panel .oko {
+  position: absolute; right: 0.35em; top: 50%; transform: translateY(-50%);
+  background: none; border: 0; padding: 0.2em; cursor: pointer; color: #8d877a; line-height: 0;
+}
+#panel .oko:hover { color: #e3c27a; }
+#panel button.przycisk:disabled { opacity: 0.6; cursor: default; }
+
+.dodaj-rzad { display: flex; justify-content: center; margin-top: 2.4cqw; }
+.dodaj-rzad[hidden] { display: none; }
+.dodaj-rzad .przycisk { width: 31cqw; min-width: 260px; font-size: 1.5cqw; letter-spacing: 0.16em; cursor: pointer; }
+
+#lista { margin-top: 2.4cqw; display: flex; flex-direction: column; gap: 0.8em; }
+#lista .pusto { text-align: center; color: #8d877a; margin: 0.4em 0; }
+.ogl {
+  position: relative; padding: 0.7em 1em;
+  background: rgba(0,0,0,0.38); border: 1px solid #4a3f2c; border-radius: 3px;
+}
+.ogl-gora { color: #d8d3c6; padding-right: 7.5em; }
+.ogl-gora b { font-family: "Cinzel", Georgia, serif; color: #f0c766; font-weight: 700; letter-spacing: 0.04em; }
+.ogl .jez { font-size: 0.72em; color: #8d877a; border: 1px solid #4a3f2c; padding: 0 0.3em; border-radius: 2px; vertical-align: 0.15em; }
+.ogl .czas { position: absolute; right: 1em; top: 0.75em; color: #8d877a; font-size: 0.85em; }
+.ogl-kontakt { color: #c9c2b0; margin-top: 0.3em; word-break: break-word; }
+.ogl-opis { color: #ece5d3; margin-top: 0.35em; white-space: pre-wrap; word-break: break-word; }
+.ogl .usun {
+  position: absolute; right: 1em; bottom: 0.6em; cursor: pointer;
+  font-family: "Cinzel", Georgia, serif; font-size: 0.8em; color: #d88a6a; background: none; border: 1px solid #6e3a2a; border-radius: 2px; padding: 0.15em 0.6em;
+}
+.ogl .usun:hover { color: #ffb08f; border-color: #a85a40; }
+
+@media (max-width: 700px) {
+  #panel, #lista { width: 100%; }
+  #panel { padding: 6px 12px 14px; }
+  #panel .dwa { grid-template-columns: 1fr; gap: 1em; }
+  .dodaj-rzad { margin-top: 20px; }
+  .dodaj-rzad .przycisk { width: 80%; min-width: 0; font-size: 14px; letter-spacing: 0.12em; }
+  #lista { margin-top: 20px; }
+  .ogl-gora { padding-right: 0; }
+  .ogl .czas { position: static; display: block; margin-top: 0.2em; }
+  .ogl .usun { position: static; margin-top: 0.5em; }
+}
+.ogl-gora .tryb { color: #e6c77a; }
+.ogl-gora .nw { white-space: nowrap; }
+.ogl-info { color: #b8975a; margin-top: 0.2em; }
+#panel .dwa.kontakt { grid-template-columns: 1fr 2fr; }
+@media (max-width: 700px) { #panel .dwa.kontakt { grid-template-columns: 1fr; } }
+.ogl .usun.pewny { color: #fff; background: #7a2a1a; border-color: #c0603f; }
+.ogl-info .tryb { color: inherit; }
