@@ -22,7 +22,7 @@ const T = {
     zlyNick: "Nick: 3–16 znaków, tylko litery, cyfry, _ i -.", nickZajety: "Ten nick jest już zajęty.", rozneHasla: "Hasła się różnią.",
     kontoNick: "Nick", kontoEmail: "E-mail", kontoStatus: "Adres e-mail",
     potw: "potwierdzony", niepotw: "niepotwierdzony", wyslijPon: "Wyślij link", odswiez: "Odśwież", wyslano: "Wysłano link (sprawdź też spam).",
-    tryb: "Cel", miejsca: "Wolne miejsca", gracze: "Liczba graczy (/players)", poziomOd: "Poziom postaci od", poziomDo: "do", kontakt: "Kontakt", kontaktNick: "Nick / nazwa", inne: "Inne",
+    tryb: "Cel", miejsca: "Wolne miejsca", gracze: "Liczba graczy (P1–P8)", poziomOd: "Poziom postaci od", poziomDo: "do", kontakt: "Kontakt", kontaktNick: "Nick / nazwa", inne: "Inne",
     opis: "Opis (do 300 znaków)", wygasa: "Ogłoszenie wygasa po", godz: h => h < 24 ? h + " h" : (h === 24 ? "24 h" : "3 dniach"),
     dodajBtn: "Dodaj ogłoszenie", dodano: "Ogłoszenie dodane.", maks3: "Masz już 3 aktywne ogłoszenia – usuń jedno, aby dodać nowe.",
     zlyPoziom: "Poziom: liczby 1–100, „od” nie większe niż „do”.", brakKontaktu: "Podaj kontakt.",
@@ -50,7 +50,7 @@ const T = {
     zlyNick: "Nickname: 3–16 characters, only letters, digits, _ and -.", nickZajety: "This nickname is already taken.", rozneHasla: "Passwords do not match.",
     kontoNick: "Nickname", kontoEmail: "E-mail", kontoStatus: "E-mail address",
     potw: "confirmed", niepotw: "not confirmed", wyslijPon: "Resend link", odswiez: "Refresh", wyslano: "Link sent (check spam too).",
-    tryb: "Goal", miejsca: "Open slots", gracze: "Players (/players)", poziomOd: "Character level from", poziomDo: "to", kontakt: "Contact", kontaktNick: "Nickname / name", inne: "Other",
+    tryb: "Goal", miejsca: "Open slots", gracze: "Player count (P1–P8)", poziomOd: "Character level from", poziomDo: "to", kontakt: "Contact", kontaktNick: "Nickname / name", inne: "Other",
     opis: "Description (up to 300 characters)", wygasa: "Expires after", godz: h => h < 72 ? h + " h" : "3 days",
     dodajBtn: "Add announcement", dodano: "Announcement added.", maks3: "You already have 3 active announcements – delete one to add a new one.",
     zlyPoziom: "Level: numbers 1–100, “from” not greater than “to”.", brakKontaktu: "Enter a contact.",
@@ -98,6 +98,11 @@ function pokaz(p, wymus) {
   panel = (!wymus && panel === p) ? null : p;
   const el = $("panel");
   el.hidden = !panel;
+  // tabelka graczy: nad formularzem ogłoszenia, pod panelami logowania / konta
+  const tg = document.querySelector(".tab-graczy");
+  if (panel === "dodaj") el.before(tg); else el.after(tg);
+  // przy otwartym formularzu dolny „Dodaj ogłoszenie” zbędny (formularz ma własny)
+  $("dodajRzad").style.display = panel === "dodaj" ? "none" : "";
   if (!panel) { el.innerHTML = ""; return; }
   el.innerHTML = { rej: htmlRej, log: htmlLog, konto: htmlKonto, dodaj: htmlDodaj }[panel]();
   ({ rej: podepnijRej, log: podepnijLog, konto: podepnijKonto, dodaj: podepnijDodaj })[panel]();
@@ -204,7 +209,7 @@ const htmlDodaj = () => `<form class="formularz" id="f" novalidate>
     <label>${T.wygasa}<select name="godziny">${[2,6,24,72].map(h => `<option value="${h}"${h === 6 ? " selected" : ""}>${T.godz(h)}</option>`).join("")}</select></label>
   </div>
   <div class="dwa">
-    <label>${T.gracze}<select name="gracze">${[1,2,3,4,5,6,7,8].map(n => `<option value="${n}">p${n}</option>`).join("")}</select></label>
+    <label>${T.gracze}<select name="gracze">${[1,2,3,4,5,6,7,8].map(n => `<option value="${n}">Players ${n}</option>`).join("")}</select></label>
     <label>${T.miejsca}<select name="miejsca">${[1,2,3,4,5,6,7].map(n => `<option>${n}</option>`).join("")}</select></label>
   </div>
   <div class="dwa">
@@ -277,9 +282,8 @@ $("lista").addEventListener("click", async e => {
   const id = e.target.dataset?.id;
   if (!id || !e.target.classList.contains("usun")) return;
   const b = e.target;
-  if (!b.classList.contains("pewny")) {  // pierwsze kliknięcie: „Usunąć?” [Tak] [Nie]
+  if (!b.classList.contains("pewny")) {  // pierwsze kliknięcie: [Tak] [Nie]
     b.classList.add("pewny"); b.textContent = T.tak;
-    const q = document.createElement("span"); q.className = "pyt"; q.textContent = T.usunPyt; b.before(q);
     const n = document.createElement("button"); n.className = "nie"; n.textContent = T.nie;
     b.after(n);
     return;
