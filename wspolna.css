@@ -42,8 +42,8 @@
 .ogl .czas { position: absolute; right: 1em; top: 0.75em; color: #8d877a; font-size: 0.85em; }
 .ogl-kontakt { color: #c9c2b0; margin-top: 0.3em; word-break: break-word; }
 .ogl-opis { color: #ece5d3; margin-top: 0.35em; white-space: pre-wrap; word-break: break-word; }
-.ogl .usun {
-  position: absolute; right: 1em; bottom: 0.6em; cursor: pointer;
+.ogl .usun, .ogl .nie {
+  cursor: pointer;
   font-family: "Cinzel", Georgia, serif; font-size: 0.8em; color: #d88a6a; background: none; border: 1px solid #6e3a2a; border-radius: 2px; padding: 0.15em 0.6em;
 }
 .ogl .usun:hover { color: #ffb08f; border-color: #a85a40; }
@@ -57,7 +57,7 @@
   #lista { margin-top: 20px; }
   .ogl-gora { padding-right: 0; }
   .ogl .czas { position: static; display: block; margin-top: 0.2em; }
-  .ogl .usun { position: static; margin-top: 0.5em; }
+  .usun-box { position: static; display: flex; margin-top: 0.5em; }
 }
 .ogl-gora .tryb { color: #e6c77a; }
 .ogl-gora .nw { white-space: nowrap; }
@@ -67,3 +67,9 @@
 .ogl .usun.pewny { color: #fff; background: #7a2a1a; border-color: #c0603f; }
 .ogl-info .tryb { color: inherit; }
 .pasek-konta { margin: 0; } .pasek-konta #panel { margin-bottom: 0.5cqw; }
+
+.usun-box { position: absolute; right: 1em; bottom: 0.6em; display: flex; gap: 0.4em; }
+.ogl .nie { color: #c9c2b0; border-color: #4a3f2c; }
+.ogl .nie:hover { color: #fff; border-color: #8d7a50; }
+@media (max-width: 700px) { .usun-box { position: static; margin-top: 0.5em; } }
+.usun-box { align-items: center; } .usun-box .pyt { color: #d88a6a; font-size: 0.85em; font-family: "Cinzel", Georgia, serif; }

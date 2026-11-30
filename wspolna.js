@@ -26,7 +26,7 @@ const T = {
     opis: "Opis (do 300 znaków)", wygasa: "Ogłoszenie wygasa po", godz: h => h < 24 ? h + " h" : (h === 24 ? "24 h" : "3 dniach"),
     dodajBtn: "Dodaj ogłoszenie", dodano: "Ogłoszenie dodane.", maks3: "Masz już 3 aktywne ogłoszenia – usuń jedno, aby dodać nowe.",
     zlyPoziom: "Poziom: liczby 1–100, „od” nie większe niż „do”.", brakKontaktu: "Podaj kontakt.",
-    brak: "Na razie nie ma żadnych ogłoszeń.", ladowanie: "Wczytywanie ogłoszeń…", usun: "Usuń", usunPyt: "Na pewno?",
+    brak: "Na razie nie ma żadnych ogłoszeń.", ladowanie: "Wczytywanie ogłoszeń…", usun: "Usuń", usunPyt: "Usunąć?", tak: "Tak", nie: "Nie",
     wolne: n => n + (n === 1 ? " wolne miejsce" : (n >= 2 && n <= 4 ? " wolne miejsca" : " wolnych miejsc")),
     poziom: (a, b) => "poziom " + a + "–" + b, kontaktP: "Kontakt: ",
     zaCzas: ms => "wygasa za " + (ms >= 3600e3 ? Math.floor(ms / 3600e3) + " h" : Math.max(1, Math.ceil(ms / 60e3)) + " min"),
@@ -54,7 +54,7 @@ const T = {
     opis: "Description (up to 300 characters)", wygasa: "Expires after", godz: h => h < 72 ? h + " h" : "3 days",
     dodajBtn: "Add announcement", dodano: "Announcement added.", maks3: "You already have 3 active announcements – delete one to add a new one.",
     zlyPoziom: "Level: numbers 1–100, “from” not greater than “to”.", brakKontaktu: "Enter a contact.",
-    brak: "There are no announcements yet.", ladowanie: "Loading announcements…", usun: "Delete", usunPyt: "Sure?",
+    brak: "There are no announcements yet.", ladowanie: "Loading announcements…", usun: "Delete", usunPyt: "Delete?", tak: "Yes", nie: "No",
     wolne: n => n + (n === 1 ? " open slot" : " open slots"),
     poziom: (a, b) => "level " + a + "–" + b, kontaktP: "Contact: ",
     zaCzas: ms => "expires in " + (ms >= 3600e3 ? Math.floor(ms / 3600e3) + " h" : Math.max(1, Math.ceil(ms / 60e3)) + " min"),
@@ -265,16 +265,23 @@ function rysujListe() {
     <div class="ogl-info"><span class="tryb nw">${T.tryby[o.tryb] || ""}</span> · ${o.gracze ? `<span class="nw">Players ${o.gracze}</span> · ` : ""}<span class="nw">${T.wolne(o.miejsca)}</span> · <span class="nw">${T.poziom(o.poziomOd, o.poziomDo)}</span></div>
     <div class="ogl-kontakt">${/^(Discord|Steam|BattleTag|Reddit): /.test(o.kontakt) ? "" : T.kontaktP}${esc(o.kontakt)}</div>
     ${o.opis ? `<div class="ogl-opis">${esc(o.opis)}</div>` : ""}
-    ${user && (o.uid === user.uid || admin) ? `<button class="usun" data-id="${esc(o.id)}">${T.usun}</button>` : ""}
+    ${user && (o.uid === user.uid || admin) ? `<span class="usun-box"><button class="usun" data-id="${esc(o.id)}">${T.usun}</button></span>` : ""}
   </div>`).join("");
 }
 $("lista").addEventListener("click", async e => {
+  if (e.target.classList.contains("nie")) {  // „Nie” – wróć do „Usuń”
+    const box = e.target.parentNode, u = box.querySelector(".usun");
+    u.classList.remove("pewny"); u.textContent = T.usun; e.target.remove(); box.querySelector(".pyt")?.remove();
+    return;
+  }
   const id = e.target.dataset?.id;
   if (!id || !e.target.classList.contains("usun")) return;
   const b = e.target;
-  if (!b.classList.contains("pewny")) {  // pierwsze kliknięcie: „Na pewno?” na 4 s
-    b.classList.add("pewny"); b.textContent = T.usunPyt;
-    setTimeout(() => { if (b.isConnected) { b.classList.remove("pewny"); b.textContent = T.usun; } }, 4000);
+  if (!b.classList.contains("pewny")) {  // pierwsze kliknięcie: „Usunąć?” [Tak] [Nie]
+    b.classList.add("pewny"); b.textContent = T.tak;
+    const q = document.createElement("span"); q.className = "pyt"; q.textContent = T.usunPyt; b.before(q);
+    const n = document.createElement("button"); n.className = "nie"; n.textContent = T.nie;
+    b.after(n);
     return;
   }
   try { await deleteDoc(doc(db, "ogloszenia", id)); } catch (err) { b.textContent = blad(err); }
