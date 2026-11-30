@@ -66,3 +66,4 @@
 @media (max-width: 700px) { #panel .dwa.kontakt { grid-template-columns: 1fr; } }
 .ogl .usun.pewny { color: #fff; background: #7a2a1a; border-color: #c0603f; }
 .ogl-info .tryb { color: inherit; }
+.pasek-konta { margin: 0; } .pasek-konta #panel { margin-bottom: 0.5cqw; }
