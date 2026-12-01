@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery – New Sanctuary</title>
+<link rel="alternate" hreflang="pl" href="https://newsanctuary.pl/galeria.html">
+<link rel="alternate" hreflang="en" href="https://newsanctuary.pl/en/galeria.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../podstrona.css">
+
+<style>
+  .galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1em; margin: 1.6em 0 2em; }
+  .galeria a { display: block; border: 1px solid #6b5426; box-shadow: 0 0 0 1px #000, 0 3px 10px rgba(0,0,0,0.6); line-height: 0; transition: border-color 0.15s, box-shadow 0.15s, filter 0.15s; }
+  .galeria a:hover, .galeria a:focus-visible { border-color: #e6c77a; box-shadow: 0 0 0 1px #000, 0 0 12px rgba(255,170,60,0.45); filter: brightness(1.12); outline: none; }
+  .galeria img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .podglad { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; background: rgba(5,4,3,0.92); }
+  .podglad.otwarty { display: flex; }
+  .podglad img { max-width: 94vw; max-height: 88vh; border: 1px solid #6b5426; box-shadow: 0 0 30px #000; }
+  .podglad button { position: absolute; background: rgba(20,16,10,0.7); color: #e6c77a; border: 1px solid #6b5426; font: 700 1.6em "Cinzel", Georgia, serif; cursor: pointer; width: 1.9em; height: 1.9em; line-height: 1; }
+  .podglad button:hover { border-color: #e6c77a; color: #fff3cf; }
+  .podglad .zamknij { top: 2vh; right: 2vw; }
+  .podglad .wstecz { left: 2vw; top: 50%; transform: translateY(-50%); }
+  .podglad .dalej { right: 2vw; top: 50%; transform: translateY(-50%); }
+  .podglad .licznik { position: absolute; bottom: 2.5vh; left: 0; right: 0; text-align: center; color: #b5ad9c; font-family: "Cinzel", Georgia, serif; }
+  @media (max-width: 700px) { .galeria { grid-template-columns: repeat(2, 1fr); gap: 0.6em; } }
+</style>
+</head>
+<body>
+<div class="ramka">
+  <div class="ramka-gora">
+    <img src="../assets/ramka_gora_pusta.jpg" alt="">
+    <a class="gora" style="left:21.935%; width:22.019%" href="../galeria.html" hreflang="pl" lang="pl"><span class="napis">Polski</span></a>
+    <a class="gora wybrany" style="left:56.38%; width:22.019%" href="galeria.html" hreflang="en" lang="en" aria-current="page"><span class="napis">English</span></a>
+  </div>
+  <main class="ramka-srodek">
+    <h1>Gallery</h1>
+    <img class="ozdoba-img" src="../assets/ozdoba.png" alt="">
+<p class="wstep">In-game screenshots with the New Sanctuary mod. Click a picture to enlarge it.</p>
+<div class="galeria">
+  <a href="../assets/galeria_1a.jpg"><img src="../assets/galeria_1a_m.jpg" alt="Screenshot 1" loading="lazy" width="640" height="360"></a>
+  <a href="../assets/galeria_1b.jpg"><img src="../assets/galeria_1b_m.jpg" alt="Screenshot 2" loading="lazy" width="640" height="360"></a>
+  <a href="../assets/galeria_1c.jpg"><img src="../assets/galeria_1c_m.jpg" alt="Screenshot 3" loading="lazy" width="640" height="360"></a>
+  <a href="../assets/galeria_1d.jpg"><img src="../assets/galeria_1d_m.jpg" alt="Screenshot 4" loading="lazy" width="640" height="360"></a>
+  <a href="../assets/galeria_1e.jpg"><img src="../assets/galeria_1e_m.jpg" alt="Screenshot 5" loading="lazy" width="640" height="360"></a>
+  <a href="../assets/galeria_1f.jpg"><img src="../assets/galeria_1f_m.jpg" alt="Screenshot 6" loading="lazy" width="640" height="360"></a>
+  <a href="../assets/galeria_1j.jpg"><img src="../assets/galeria_1j_m.jpg" alt="Screenshot 7" loading="lazy" width="640" height="360"></a>
+  <a href="../assets/galeria_1k.jpg"><img src="../assets/galeria_1k_m.jpg" alt="Screenshot 8" loading="lazy" width="640" height="360"></a>
+  <a href="../assets/galeria_1l.jpg"><img src="../assets/galeria_1l_m.jpg" alt="Screenshot 9" loading="lazy" width="640" height="360"></a>
+  <a href="../assets/galeria_1n.jpg"><img src="../assets/galeria_1n_m.jpg" alt="Screenshot 10" loading="lazy" width="640" height="360"></a>
+  <a href="../assets/galeria_1o.jpg"><img src="../assets/galeria_1o_m.jpg" alt="Screenshot 11" loading="lazy" width="640" height="360"></a>
+  <a href="../assets/galeria_2a.jpg"><img src="../assets/galeria_2a_m.jpg" alt="Screenshot 12" loading="lazy" width="640" height="360"></a>
+  <a href="../assets/galeria_2b.jpg"><img src="../assets/galeria_2b_m.jpg" alt="Screenshot 13" loading="lazy" width="640" height="360"></a>
+  <a href="../assets/galeria_2c.jpg"><img src="../assets/galeria_2c_m.jpg" alt="Screenshot 14" loading="lazy" width="640" height="360"></a>
+</div>
+<div class="podglad" role="dialog" aria-modal="true" aria-label="Gallery">
+  <img src="" alt="">
+  <button class="zamknij" aria-label="Close">×</button>
+  <button class="wstecz" aria-label="Previous">‹</button>
+  <button class="dalej" aria-label="Next">›</button>
+  <div class="licznik"></div>
+</div>
+    <div class="wroc"><a class="przycisk" href="index.html">Home</a></div>
+  </main>
+  <div class="ramka-dol">
+    <img src="../assets/ramka_dol_niebo2.jpg" alt="">   <!-- dół z większym niebem (2026-11-21, Latki\strona_umiejetnosci\dol_z_niebem.py) -->
+    <p class="stopka">This project is not affiliated with Blizzard Entertainment. Diablo II: Resurrected is a trademark of Blizzard Entertainment.</p>
+  </div>
+</div>
+
+<script>
+(() => {
+  const linki = [...document.querySelectorAll(".galeria a")], p = document.querySelector(".podglad"),
+        img = p.querySelector("img"), licznik = p.querySelector(".licznik");
+  let nr = 0;
+  const pokaz = i => { nr = (i + linki.length) % linki.length; img.src = linki[nr].href; img.alt = linki[nr].querySelector("img").alt;
+                       licznik.textContent = (nr + 1) + " / " + linki.length; };
+  linki.forEach((a, i) => a.addEventListener("click", e => { e.preventDefault(); pokaz(i); p.classList.add("otwarty"); }));
+  const zamknij = () => { p.classList.remove("otwarty"); linki[nr].focus(); };
+  p.querySelector(".zamknij").onclick = zamknij;
+  p.querySelector(".wstecz").onclick = () => pokaz(nr - 1);
+  p.querySelector(".dalej").onclick = () => pokaz(nr + 1);
+  p.addEventListener("click", e => { if (e.target === p) zamknij(); });
+  document.addEventListener("keydown", e => {
+    if (!p.classList.contains("otwarty")) return;
+    if (e.key === "Escape") zamknij(); else if (e.key === "ArrowLeft") pokaz(nr - 1); else if (e.key === "ArrowRight") pokaz(nr + 1);
+  });
+})();
+</script>
+</body>
+</html>
