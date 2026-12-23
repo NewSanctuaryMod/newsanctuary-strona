@@ -284,7 +284,7 @@ function rysuj(tylkoTresc){
   const r=zakl===3;
   h+=`<p class="uwaga">${r?`Rzadki: ${p.t.includes("char")||kol(p)?"4 afiksy":p.t.includes("jewl")?"3–4 afiksy":"3–6 afiksów"} z listy poniżej, każdy z innej grupy (gruba linia oddziela grupy).`:"Magiczny: 1 albo 2 afiksy z listy poniżej, każdy z innej grupy (gruba linia oddziela grupy)."} „Szansa” – waga afiksu wśród dostępnych przy tym poziomie.${bezZw||kol(p)?"":" Bonusy z bazy (zakładka Zwykły) dochodzą do afiksów."}</p>`;
   if(r&&p.r!=="m") h+=`<div class="ramka"><b>Młotek</b> (Charsi): zwykły przedmiot lub przedmiot lepszej jakości + Młotek w Kostce → rzadki. <span class="fiol">Bonusy z bazy</span> (premia superior, automagic, umiejętności klasowe, obrona bazowa), eteryczność i trwałość zostają, nasycenie dodaje do 6 afiksów z poniższej listy.<br><b>3 doskonałe czaszki</b> + rzadki → nowe afiksy, bonusy z bazy zostają.</div>`;
-  if(kol(p)) h+=`<div class="ramka">Magiczne i rzadkie strzały i bełty nie kończą się.<br>${r?"<b>3 doskonałe czaszki</b> + rzadki":"<b>3 doskonałe klejnoty</b> + magiczny"} → nowe afiksy.</div>`;
+  if(kol(p)) h+=`<div class="ramka">Magiczne i rzadkie strzały i bełty kończą się po 500 strzałach. Przerolowanie daje znów pełne 500.<br>${r?"<b>3 doskonałe czaszki</b> + rzadki":"<b>3 doskonałe klejnoty</b> + magiczny"} → nowe afiksy.</div>`;
   else if(!r) h+=`<div class="ramka"><b>3 doskonałe klejnoty</b> + magiczny → nowe afiksy; <span class="fiol">bonusy z bazy</span>, gniazda, eteryczność i trwałość zostają.</div>`;
   h+=swider(p,r?"r":"m");
   h+=tabelaAfiksow(p,[...D.pre,...D.suf],r,"Afiksy");
