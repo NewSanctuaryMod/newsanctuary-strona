@@ -261,9 +261,10 @@ function sekcjaSkazenia(p){
  const keep=[...mapa.values()];
  const suma=keep.reduce((x,a)=>x+a.fr,0);
  keep.sort((a,b)=>a.f.localeCompare(b.f)||a.pw-b.pw);
+ const rdz=a=>(a.m[0]||"").replace(/[\d–\-+%(),.\/]+/g," ").replace(/\s+/g," ").trim(); // linia także między różnymi cechami jednej grupy (talizmany)
  let h=`<div class="ramka"><b>Kamień Dusz</b> + przedmiot w Kostce → skażenie (jeden raz). 80%: <span class="skaz">dodatkowa cecha</span> z listy poniżej, 20%: sam napis „Skażony”. Cecha zawsze z dwóch najwyższych stopni dostępnych przy poziomie przedmiotu (tu: ilvl ${ilvl}, bez przeliczania na poziom afiksów). Skażonego przedmiotu nie da się już zmieniać w Kostce.</div>`;
  if(!kol(p)) h+=`<p>Pula: <button data-pula="r" class="${rz?"akt":""}">rzadkich</button> (białe, magiczne, rzadkie, rzemieślnicze) <button data-pula="m" class="${rz?"":"akt"}">magicznych</button> (unikaty i zestawy)</p>`;
- h+=`<h3>Możliwe cechy <span class="znaczek">${keep.length}</span></h3>`+(keep.length?`<table><tr><th>Cechy</th><th class="num">Poziom afiksu</th><th class="num">Waga / szansa (z 80%)</th></tr>`+keep.map((a,i)=>`<tr class="${i&&a.g!==keep[i-1].g?"grs":""}"><td class="skaz">${a.m.map(esc).join("<br>")}</td><td class="num">${a.lv}${a.mx?"–"+a.mx:""}</td><td class="num"><span class="waga">${a.fr}</span> / ${(100*a.fr/suma).toFixed(1)}%</td></tr>`).join("")+"</table>":'<p class="uwaga">Brak.</p>');
+ h+=`<h3>Możliwe cechy <span class="znaczek">${keep.length}</span></h3>`+(keep.length?`<table><tr><th>Cechy</th><th class="num">Poziom afiksu</th><th class="num">Waga / szansa (z 80%)</th></tr>`+keep.map((a,i)=>`<tr class="${i&&(a.g!==keep[i-1].g||a.f!==keep[i-1].f&&rdz(a)!==rdz(keep[i-1]))?"grs":""}"><td class="skaz">${a.m.map(esc).join("<br>")}</td><td class="num">${a.lv}${a.mx?"–"+a.mx:""}</td><td class="num"><span class="waga">${a.fr}</span> / ${(100*a.fr/suma).toFixed(1)}%</td></tr>`).join("")+"</table>":'<p class="uwaga">Brak.</p>');
  return h;
 }
 function rysuj(tylkoTresc){
