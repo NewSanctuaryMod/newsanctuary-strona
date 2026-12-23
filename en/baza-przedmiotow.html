@@ -200,7 +200,7 @@ function sekcjaBazy(p,sup){
  if(p.s) s("Required strength",p.s);
  if(p.d) s("Required dexterity",p.d);
  s("Required level",p.rl||1);
- s("Base level (qlvl)",p.ql);
+ s("Minimum base level (qlvl)",p.ql);
  if(p.ti) s("Tier",TIER[p.ti]);
  if(p.kl) s("Class only",D.kl[p.kl]||p.kl);
  s("Size",p.sz);
@@ -281,7 +281,7 @@ function rysuj(tylkoTresc){
  if(kol(p)&&zakl===1) zakl=0;
  if(bezRz&&zakl===4) zakl=3;
  let g=`<div class="naglowek"><div><h2 class="t${p.ti}">${esc(p.n)}</h2><div class="typ">${esc(typPl(p))}${p.ti?" · "+TIER[p.ti]:""} · <span class="uwaga">${esc(p.en)} (${p.c})</span></div></div></div>`;
- g+=`<div class="suwak">Item level (ilvl): <input type="range" id="ilvl" min="1" max="99" value="${ilvl}"><b id="ilvlW">${ilvl}</b> <span>affix level: <b id="alW">${al}</b></span></div>`;
+ g+=`<div class="suwak">Item level (ilvl): <input type="range" id="ilvl" min="1" max="100" value="${ilvl}"><b id="ilvlW">${ilvl}</b> <span>affix level: <b id="alW">${al}</b></span></div>`;
  let h=""; // treść pod suwakiem – przy przesuwaniu suwaka odświeżana tylko ona
  h+=`<div class="zakladki">${QN.map((n,i)=>`<button class="q${i} ${i===zakl?"akt":""}" data-z="${i}"${bezZw&&i<2?' disabled title="This item has no normal quality version"':kol(p)&&i===1?' disabled title="Arrows and bolts have no superior version"':bezRz&&i===4?' disabled title="No crafting recipe for this item type"':""}>${n}</button>`).join("")}</div><div class="karta">`;
  if(zakl===0) h+=sekcjaBazy(p,false);
