@@ -202,7 +202,7 @@ function sekcjaBazy(p,sup){
  if(p.s) s("Wym. siła",p.s);
  if(p.d) s("Wym. zręczność",p.d);
  s("Wym. poziom",p.rl||1);
- s("Poziom bazy (qlvl)",p.ql);
+ s("Minimalny poziom bazy (qlvl)",p.ql);
  if(p.ti) s("Jakość bazy",TIER[p.ti]);
  if(p.kl) s("Tylko dla",D.kl[p.kl]||p.kl);
  s("Rozmiar",p.sz);
@@ -283,7 +283,7 @@ function rysuj(tylkoTresc){
  if(kol(p)&&zakl===1) zakl=0;
  if(bezRz&&zakl===4) zakl=3;
  let g=`<div class="naglowek"><div><h2 class="t${p.ti}">${esc(p.n)}</h2><div class="typ">${esc(typPl(p))}${p.ti?" · "+TIER[p.ti]:""} · <span class="uwaga">${esc(p.en)} (${p.c})</span></div></div></div>`;
- g+=`<div class="suwak">Poziom przedmiotu (ilvl): <input type="range" id="ilvl" min="1" max="99" value="${ilvl}"><b id="ilvlW">${ilvl}</b> <span>poziom afiksów: <b id="alW">${al}</b></span></div>`;
+ g+=`<div class="suwak">Poziom przedmiotu (ilvl): <input type="range" id="ilvl" min="1" max="100" value="${ilvl}"><b id="ilvlW">${ilvl}</b> <span>poziom afiksów: <b id="alW">${al}</b></span></div>`;
  let h=""; // treść pod suwakiem – przy przesuwaniu suwaka odświeżana tylko ona
  h+=`<div class="zakladki">${QN.map((n,i)=>`<button class="q${i} ${i===zakl?"akt":""}" data-z="${i}"${bezZw&&i<2?' disabled title="Ten przedmiot nie występuje w zwykłej jakości"':kol(p)&&i===1?' disabled title="Strzały i bełty nie występują w lepszej jakości"':bezRz&&i===4?' disabled title="Brak przepisu rzemiosła dla tego typu przedmiotu"':""}>${n}</button>`).join("")}</div><div class="karta">`;
  if(zakl===0) h+=sekcjaBazy(p,false);
