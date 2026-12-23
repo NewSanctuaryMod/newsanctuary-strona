@@ -282,7 +282,7 @@ function rysuj(tylkoTresc){
   const r=zakl===3;
   h+=`<p class="uwaga">${r?`Rare: ${p.t.includes("char")||kol(p)?"4 affixes":p.t.includes("jewl")?"3–4 affixes":"3–6 affixes"} from the list below, each from a different group (thick lines separate the groups).`:"Magic: 1 or 2 affixes from the list below, each from a different group (thick lines separate the groups)."} “Chance” – the affix weight among those available at this level.${bezZw||kol(p)?"":" Base bonuses (Normal tab) come on top of the affixes."}</p>`;
   if(r&&p.r!=="m") h+=`<div class="ramka"><b>Hammer</b> (Charsi): a normal or superior item + the Hammer in the Cube → rare. <span class="fiol">Base bonuses</span> (superior bonus, automagic, class skills, base defense), ethereal state and durability stay; the infusion adds up to 6 affixes from the list below.<br><b>3 Perfect Skulls</b> + rare → new affixes, base bonuses stay.</div>`;
-  if(kol(p)) h+=`<div class="ramka">Magic and rare arrows and bolts never run out.<br>${r?"<b>3 Perfect Skulls</b> + rare":"<b>3 Perfect Gems</b> + magic"} → new affixes.</div>`;
+  if(kol(p)) h+=`<div class="ramka">Magic and rare arrows and bolts run out after 500 shots. Rerolling restores the full 500.<br>${r?"<b>3 Perfect Skulls</b> + rare":"<b>3 Perfect Gems</b> + magic"} → new affixes.</div>`;
   else if(!r) h+=`<div class="ramka"><b>3 Perfect Gems</b> + magic → new affixes; <span class="fiol">base bonuses</span>, sockets, ethereal state and durability stay.</div>`;
   h+=swider(p,r?"r":"m");
   h+=tabelaAfiksow(p,[...D.pre,...D.suf],r,"Affixes");
