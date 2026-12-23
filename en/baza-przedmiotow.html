@@ -259,9 +259,10 @@ function sekcjaSkazenia(p){
  const keep=[...mapa.values()];
  const suma=keep.reduce((x,a)=>x+a.fr,0);
  keep.sort((a,b)=>a.f.localeCompare(b.f)||a.pw-b.pw);
+ const rdz=a=>(a.m[0]||"").replace(/[\d–\-+%(),.\/]+/g," ").replace(/\s+/g," ").trim(); // linia także między różnymi cechami jednej grupy (talizmany)
  let h=`<div class="ramka"><b>Soulstone</b> + an item in the Cube → corruption (only once). 80%: <span class="skaz">an extra affix</span> from the list below, 20%: only the “Corrupted” mark. The affix always comes from the two highest tiers available at the item level (here: ilvl ${ilvl}, not converted to affix level). A corrupted item can no longer be changed in the Cube.</div>`;
  if(!kol(p)) h+=`<p>Pool: <button data-pula="r" class="${rz?"akt":""}">rare</button> (white, magic, rare, crafted) <button data-pula="m" class="${rz?"":"akt"}">magic</button> (uniques and sets)</p>`;
- h+=`<h3>Possible affixes <span class="znaczek">${keep.length}</span></h3>`+(keep.length?`<table><tr><th>Affixes</th><th class="num">Affix level</th><th class="num">Weight / chance (of the 80%)</th></tr>`+keep.map((a,i)=>`<tr class="${i&&a.g!==keep[i-1].g?"grs":""}"><td class="skaz">${a.m.map(esc).join("<br>")}</td><td class="num">${a.lv}${a.mx?"–"+a.mx:""}</td><td class="num"><span class="waga">${a.fr}</span> / ${(100*a.fr/suma).toFixed(1)}%</td></tr>`).join("")+"</table>":'<p class="uwaga">None.</p>');
+ h+=`<h3>Possible affixes <span class="znaczek">${keep.length}</span></h3>`+(keep.length?`<table><tr><th>Affixes</th><th class="num">Affix level</th><th class="num">Weight / chance (of the 80%)</th></tr>`+keep.map((a,i)=>`<tr class="${i&&(a.g!==keep[i-1].g||a.f!==keep[i-1].f&&rdz(a)!==rdz(keep[i-1]))?"grs":""}"><td class="skaz">${a.m.map(esc).join("<br>")}</td><td class="num">${a.lv}${a.mx?"–"+a.mx:""}</td><td class="num"><span class="waga">${a.fr}</span> / ${(100*a.fr/suma).toFixed(1)}%</td></tr>`).join("")+"</table>":'<p class="uwaga">None.</p>');
  return h;
 }
 function rysuj(tylkoTresc){
